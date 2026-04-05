@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alejandro & Alexa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ============================================
+       CSS VARIABLES — the "design system"
+       Change these and the whole page changes.
+    ============================================ */
+    :root {
+      --red:       #c0001a;
+      --red-dark:  #7a0010;
+      --red-glow:  #c0001a44;
+      --cream:     #f5ede0;
+      --cream-dim: #e8d8c4;
+      --black:     #0a0505;
+      --black-mid: #1a0d0d;
+      --black-soft:#2a1a1a;
+      --gold:      #c9935a;
+      --gold-dim:  #c9935a55;
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--cream);
+      font-family: 'EB Garamond', serif;
+      font-size: 18px;
+      line-height: 1.8;
+      cursor: default;
+    }
+
+    /* ============================================
+       FALLING PETALS — pure CSS + JS
+    ============================================ */
+    .petal {
+      position: fixed;
+      top: -20px;
+      width: 8px; height: 10px;
+      background: var(--red);
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* ============================================
+       HERO SECTION
+    ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* The radial glow behind the names */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.3s;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.6s;
+    }
+
+    .hero-names .ampersand {
+      color: var(--red);
+      font-style: italic;
+      font-size: 1.2em;
+    }
+
+    .hero-tagline {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: var(--cream-dim);
+      margin-top: 1.5rem;
+      max-width: 500px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.9s;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--red), transparent);
+      margin: 3rem auto 0;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.2s;
+    }
+
+    /* ============================================
+       SECTION BASE
+    ============================================ */
+    section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--red-dark), transparent);
+    }
+
+    /* ============================================
+       LOVE LETTER SECTION
+    ============================================ */
+    .letter {
+      background: var(--black-mid);
+      border: 1px solid var(--red-dark);
+      border-radius: 2px;
+      padding: 3rem 3.5rem;
+      position: relative;
+    }
+
+    /* Corner ornaments */
+    .letter::before, .letter::after {
+      content: '✦';
+      position: absolute;
+      color: var(--gold);
+      font-size: 1rem;
+      opacity: 0.5;
+    }
+    .letter::before { top: 1rem; left: 1.5rem; }
+    .letter::after  { bottom: 1rem; right: 1.5rem; }
+
+    .letter-opening {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter p {
+      color: var(--cream-dim);
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .letter p strong {
+      color: var(--cream);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* ============================================
+       TIMELINE SECTION
+    ============================================ */
+    .timeline { list-style: none; position: relative; padding-left: 2rem; }
+
+    /* The vertical red line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px;
+      width: 1px;
+      height: calc(100% - 8px);
+      background: linear-gradient(to bottom, var(--red), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* The dot on the line */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.4rem; top: 8px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red-glow);
+    }
+
+    .timeline-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: var(--cream-dim);
+      font-style: italic;
+    }
+
+    /* ============================================
+       QUALITIES SECTION — what I love about you
+    ============================================ */
+    .qualities-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .quality-card {
+      background: var(--black-mid);
+      border: 1px solid var(--black-soft);
+      border-top: 2px solid var(--red-dark);
+      padding: 1.5rem;
+      transition: border-top-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .quality-card:hover {
+      border-top-color: var(--red);
+      transform: translateY(-4px);
+    }
+
+    .quality-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .quality-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .quality-desc {
+      font-size: 0.85rem;
+      color: var(--cream-dim);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       CLOSING / FOOTER
+    ============================================ */
+    .closing {
+      text-align: center;
+      padding: 6rem 2rem;
+      border-top: 1px solid var(--black-soft);
+    }
+
+    .closing-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--cream);
+      line-height: 1.3;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .closing-quote span { color: var(--red); }
+
+    .closing-sig {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* ============================================
+       FADE UP ANIMATION (used in hero)
+    ============================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================
+       RESPONSIVE — mobile
+    ============================================ */
+    @media (max-width: 600px) {
+      .letter { padding: 2rem 1.5rem; }
+      .qualities-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FALLING PETALS (generated by JS below) -->
+
+  <!-- ==================== HERO ==================== -->
+  <div class="hero">
+    <p class="hero-date">17 de Marzo · Para siempre</p>
+    <h1 class="hero-names">
+      Alejandro<br>
+      <span class="ampersand">&</span><br>
+      Alexa
+    </h1>
+    <p class="hero-tagline">"Some stories don't need words — they just need a beginning."</p>
+    <div class="hero-divider"></div>
+  </div>
+
+  <!-- ==================== LOVE LETTER ==================== -->
+  <section>
+    <div class="section-label">A love letter</div>
+    <div class="letter">
+      <p class="letter-opening">Mi Alexa,</p>
+      <p>There are people you meet and forget. And then there are people who <strong>change the way you see everything.</strong> You are the second kind.</p>
+      <p>From the moment I saw you at the model academy, I knew there was something different about you. It wasn't just your beauty — it was the way you moved through the world like you already knew your place in it. <strong>That determination in your eyes.</strong></p>
+      <p>You are the strongest woman I have ever known. Not in spite of your softness, but because of it. You carry both — strength and warmth — and that is rare.</p>
+      <p>I will never forget the moment at my house when the world went quiet and it was just us. That kiss was the beginning of everything I care about.</p>
+      <p style="margin-top: 2rem; color: var(--cream); font-style: italic;">Con todo mi amor,<br><strong>Alejandro</strong></p>
+    </div>
+  </section>
+
+  <!-- ==================== TIMELINE ==================== -->
+  <section>
+    <div class="section-label">Our story</div>
+    <ul class="timeline">
+      <li class="timeline-item">
+        <div class="timeline-date">The beginning</div>
+        <div class="timeline-title">We met at the model academy</div>
+        <div class="timeline-desc">A room full of people, but somehow I only noticed one.</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-date">17 de Marzo</div>
+        <div class="timeline-title">Our first day together</div>
+        <div class="timeline-desc">The date that changed everything. The day I can't forget.</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-date">A night I'll never forget</div>
+        <div class="timeline-title">Our first kiss</div>
+        <div class="timeline-desc">At my house. Just us. The world outside didn't exist.</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-date">Every day since</div>
+        <div class="timeline-title">Still falling</div>
+        <div class="timeline-desc">Every morning I wake up grateful you chose me too.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ==================== QUALITIES ==================== -->
+  <section>
+    <div class="section-label">What I love about you</div>
+    <div class="qualities-grid">
+      <div class="quality-card">
+        <div class="quality-icon">◈</div>
+        <div class="quality-title">Your determination</div>
+        <div class="quality-desc">You don't stop. You don't give up. You are the most driven person I know.</div>
+      </div>
+      <div class="quality-card">
+        <div class="quality-icon">◉</div>
+        <div class="quality-title">Your strength</div>
+        <div class="quality-desc">A strong woman in every sense — emotionally, mentally, in everything you do.</div>
+      </div>
+      <div class="quality-card">
+        <div class="quality-icon">✦</div>
+        <div class="quality-title">The way you make me feel</div>
+        <div class="quality-desc">Safe. Seen. Like I'm exactly where I'm supposed to be.</div>
+      </div>
+      <div class="quality-card">
+        <div class="quality-icon">♡</div>
+        <div class="quality-title">Simply you</div>
+        <div class="quality-desc">No explanation needed. Just Alexa — that's more than enough.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLOSING ==================== -->
+  <div class="closing">
+    <p class="closing-quote">
+      "I didn't fall in love with you.<br>
+      I <span>walked</span> into love — with my eyes open,<br>
+      choosing you every single day."
+    </p>
+    <p class="closing-sig">Alejandro & Alexa · 17 de Marzo · Always</p>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // --- Falling petals ---
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      petal.style.animationDelay = (Math.random() * 4) + 's';
+      petal.style.width = (Math.random() * 6 + 5) + 'px';
+      petal.style.opacity = Math.random() * 0.5 + 0.2;
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 12000);
+    }
+    setInterval(createPetal, 400);
+
+    // --- Timeline scroll animation ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
